@@ -764,9 +764,8 @@
             const imlaAudio = document.getElementById('imla-audio');
             const imlaStatus = document.getElementById('imla-status');
             const audioCandidates = [
-    'imla.mp3.m4a',
     'imla.m4a',
-    'imla.mp3',
+    'imla.m4a',
     'imla.ogg',
     'imla.wav'
 ].map(name => new URL(name, window.location.href).href);
@@ -777,7 +776,7 @@ let candidateIndex = 0;
 async function playCandidateAt(index) {
     if (index >= audioCandidates.length) {
         listenBtn.textContent = 'استمع للإملاء';
-        imlaStatus.innerHTML = 'لم يُعثر على ملف صوتي (<bdi dir="ltr">imla.mp3.m4a</bdi>).';
+        imlaStatus.innerHTML = 'لم يُعثر على ملف صوتي (<bdi dir="ltr">imla.m4a</bdi>).';
         pickBtn.classList.remove('hidden');
         return false;
     }

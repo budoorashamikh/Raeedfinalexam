@@ -758,14 +758,45 @@
             });
 
             // تشغيل تسجيل الإملاء من المستودع مباشرة (بدون قراءة آلية)
-          const listenBtn = document.getElementById('listen-imla-btn');
-          const pickBtn = document.getElementById('pick-imla-btn');
-          const fileInput = document.getElementById('imla-file-input');
-          const imlaAudio = document.getElementById('imla-audio');
-          const imlaStatus = document.getElementById('imla-status');
+            const listenBtn = document.getElementById('listen-imla-btn');
+            const pickBtn = document.getElementById('pick-imla-btn');
+            const fileInput = document.getElementById('imla-file-input');
+            const imlaAudio = document.getElementById('imla-audio');
+            const imlaStatus = document.getElementById('imla-status');
+            const audioCandidates = [
+    'imla.mp3.m4a',
+    'imla.m4a',
+    'imla.mp3',
+    'imla.ogg',
+    'imla.wav'
+].map(name => new URL(name, window.location.href).href);
 
-const directAudioUrl = new URL('imla.mp3.m4a', window.location.href).href;
 let customAudioUrl = null;
+let candidateIndex = 0;
+
+async function playCandidateAt(index) {
+    if (index >= audioCandidates.length) {
+        listenBtn.textContent = 'استمع للإملاء';
+        imlaStatus.innerHTML = 'لم يُعثر على ملف صوتي (<bdi dir="ltr">imla.mp3.m4a</bdi>).';
+        pickBtn.classList.remove('hidden');
+        return false;
+    }
+
+    candidateIndex = index;
+    const url = audioCandidates[index];
+    imlaAudio.src = url;
+    imlaAudio.load();
+
+    try {
+        imlaStatus.textContent = 'جارٍ التشغيل...';
+        await imlaAudio.play();
+        listenBtn.textContent = 'إيقاف مؤقت';
+        pickBtn.classList.add('hidden');
+        return true;
+    } catch (_) {
+        return playCandidateAt(index + 1);
+    }
+}
 
 listenBtn.addEventListener('click', async () => {
     if (!imlaAudio.paused) {
@@ -775,19 +806,28 @@ listenBtn.addEventListener('click', async () => {
         return;
     }
 
-    if (!customAudioUrl && imlaAudio.src !== directAudioUrl) {
-        imlaAudio.src = directAudioUrl;
+    if (customAudioUrl) {
+        try {
+            imlaStatus.textContent = 'جارٍ التشغيل...';
+            await imlaAudio.play();
+            listenBtn.textContent = 'إيقاف مؤقت';
+            pickBtn.classList.add('hidden');
+        } catch (_) {
+            imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
+        }
+        return;
     }
 
-    try {
-        imlaStatus.textContent = 'جارٍ التشغيل...';
-        await imlaAudio.play();
-        listenBtn.textContent = 'إيقاف مؤقت';
-        pickBtn.classList.add('hidden');
-    } catch (_) {
-        listenBtn.textContent = 'استمع للإملاء';
-        imlaStatus.innerHTML = 'لم يُعثر على ملف <bdi dir="ltr">imla.mp3.m4a</bdi>.';
-        pickBtn.classList.remove('hidden');
+    await playCandidateAt(0);
+});
+
+imlaAudio.addEventListener('error', () => {
+    if (customAudioUrl) {
+        imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
+        return;
+    }
+    if (candidateIndex + 1 < audioCandidates.length) {
+        playCandidateAt(candidateIndex + 1);
     }
 });
 

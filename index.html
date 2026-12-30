@@ -12,6 +12,8 @@
       --bg: #ffffff;
       --ink: #000000;
       --line: #6c756c;
+      --soft: #f7f7f7;
+      --border: #111111;
     }
 
     * {
@@ -25,19 +27,286 @@
       color: var(--ink);
       font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
       font-weight: 400;
+      line-height: 1.9;
     }
 
-    .imla-section {
-      max-width: 820px;
+    .exam-sheet {
+      max-width: 900px;
       margin: 0 auto;
       background: var(--bg);
+      border: 2px solid var(--border);
+      padding: 28px;
     }
 
-    .imla-title {
-      margin: 0 0 12px;
-      color: var(--ink);
+    .exam-header {
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .exam-header h1 {
+      margin: 0;
+      font-size: 28px;
       font-weight: 700;
+    }
+
+    .exam-header h2 {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .question-block {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #d0d0d0;
+    }
+
+    .question-block:last-of-type {
+      border-bottom: 0;
+    }
+
+    .q-title {
+      margin: 0 0 12px;
       font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sub-title {
+      margin: 14px 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .passage {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 14px 18px;
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .extract-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .extract-item {
+      border: 1px solid #888;
+      padding: 10px 12px;
+      font-size: 17px;
+    }
+
+    .extract-item label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .extract-item input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1.5px solid var(--border);
+      background: transparent;
+      font-family: inherit;
+      font-size: 18px;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    .mcq-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mcq-item {
+      border: 1px solid #999;
+      padding: 10px 14px;
+      font-size: 18px;
+    }
+
+    .mcq-q {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 14px;
+      cursor: pointer;
+    }
+
+    .choice-btn.selected {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--soft);
+      margin-bottom: 12px;
+      min-height: 54px;
+    }
+
+    .chip {
+      user-select: none;
+      cursor: grab;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .chip:active {
+      cursor: grabbing;
+    }
+
+    .chip.picked {
+      outline: 2.5px solid #000;
+      background: #e9e9e9;
+    }
+
+    .drop-slot,
+    .drop-zone {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      min-height: 56px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .order-slot {
+      border: 1.5px solid var(--border);
+      min-height: 78px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #999;
+      padding: 8px 12px;
+      font-size: 18px;
+    }
+
+    .match-row select {
+      font-family: inherit;
+      font-size: 17px;
+      padding: 4px 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .classify-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .classify-box {
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      min-height: 120px;
+    }
+
+    .classify-box h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+    }
+
+    .blank-sentence {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .blank-target {
+      min-width: 130px;
+      min-height: 38px;
+      padding: 2px 12px;
+      border-bottom: 2px solid var(--border);
+      background: var(--soft);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .analysis-card {
+      border: 1px solid #999;
+      padding: 12px;
+    }
+
+    .analysis-word {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .imla-controls {
@@ -48,19 +317,21 @@
       margin-bottom: 14px;
     }
 
-    .imla-btn {
-      font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
+    .imla-btn,
+    .action-btn {
+      font-family: inherit;
       font-weight: 700;
       font-size: 16px;
       color: var(--ink);
       background: var(--bg);
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--border);
       border-radius: 6px;
       padding: 6px 16px;
       cursor: pointer;
     }
 
-    .imla-btn:hover {
+    .imla-btn:hover,
+    .action-btn:hover {
       background: var(--ink);
       color: var(--bg);
     }
@@ -72,13 +343,12 @@
     }
 
     .imla-status {
-      font-weight: 400;
       font-size: 14px;
-      color: var(--ink);
+      font-weight: 400;
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .three-line-box {
@@ -109,6 +379,30 @@
       outline: none;
     }
 
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .score-box {
+      font-size: 19px;
+      font-weight: 700;
+      margin-right: auto;
+    }
+
+    @media (max-width: 700px) {
+      .extract-grid,
+      .order-row,
+      .match-grid,
+      .classify-grid,
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -116,51 +410,394 @@
       body {
         padding: 0;
       }
+      .exam-sheet {
+        border: 0;
+        padding: 0;
+      }
     }
   </style>
 </head>
 <body>
-  <section class="imla-section" aria-label="الإملاء">
-    <h3 class="imla-title">جـ- إملاء اختباري:</h3>
+  <main class="exam-sheet">
+    <header class="exam-header">
+      <h1>نموذج اختبار</h1>
+      <h2>لغتي</h2>
+    </header>
 
-    <div class="imla-controls no-print">
-      <button type="button" id="listen-imla-btn" class="imla-btn">استمع للإملاء</button>
-      <button type="button" id="pick-imla-btn" class="imla-btn imla-btn-secondary hidden">اختيار ملف صوتي</button>
-      <span id="imla-status" class="imla-status"></span>
-      <input type="file" id="imla-file-input" accept="audio/*" class="hidden" />
-      <audio id="imla-audio" preload="none">
-        <source src="./imla.mp3.m4a" type="audio/mp4" />
-        <source src="./imla.m4a" type="audio/mp4" />
-        <source src="./imla.mp3" type="audio/mpeg" />
-      </audio>
-    </div>
+    <!-- السؤال الأول -->
+    <section class="question-block">
+      <h3 class="q-title">السؤال الأول: الفهم والاستيعاب</h3>
+      <div class="passage">
+        فِي حِصَّةِ الْقِرَاءَةِ، صَحِبَ الْمُعَلِّمُ التَّلَامِيذَ إِلَى مَكْتَبَةِ الْمَدْرَسَةِ؛ لِلْقِرَاءَةِ وَالْإِطْلَاعِ. رَأَى الْمُعَلِّمُ فَوَّازًا يَجْلِسُ حَزِينًا، فَسَأَلَهُ عَنْ سَبَبِ حُزْنِهِ. قَالَ فَوَّازٌ: لَقَدْ طَلَبَ مِنِّي جَدِّي أَنْ أَخْفِضَ صَوْتَ التِّلْفَازِ فَلَمْ أَفْعَلْ، وَعَلَيَّ أَنْ أَعْتَذِرَ إِلَيْهِ وَأَطْلُبَ السَّمَاحَ مِنْهُ. قَالَ الْمُعَلِّمُ: إِنَّ الْجَدَّ عَطُوفٌ حَنُونٌ، وَسَيُسَامِحُكَ إِنْ شَاءَ اللَّهُ.
+      </div>
 
-    <div class="three-line-box">
-      <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
-        <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
-        <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
-      </svg>
-      <input type="text" class="three-line-input" aria-label="السطر الأول للإملاء" />
-    </div>
+      <h4 class="sub-title">أ- استخرج من النص ما يأتي:</h4>
+      <div class="extract-grid">
+        <div class="extract-item"><label>1- كلمة بها (ال) القمرية:</label><input type="text" data-extract="qamariya" /></div>
+        <div class="extract-item"><label>2- كلمة بها (ال) الشمسية:</label><input type="text" data-extract="shamsiya" /></div>
+        <div class="extract-item"><label>3- كلمة بها حرف مشدد:</label><input type="text" data-extract="shadda" /></div>
+        <div class="extract-item"><label>4- كلمة مختومة بتاء مربوطة:</label><input type="text" data-extract="taa" /></div>
+        <div class="extract-item"><label>5- كلمة بها تنوين فتح:</label><input type="text" data-extract="tanween" /></div>
+        <div class="extract-item"><label>6- فعل:</label><input type="text" data-extract="verb" /></div>
+      </div>
 
-    <div class="three-line-box">
-      <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
-        <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
-        <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
-      </svg>
-      <input type="text" class="three-line-input" aria-label="السطر الثاني للإملاء" />
+      <h4 class="sub-title">ب- اختر الإجابة الصحيحة مما بين القوسين:</h4>
+      <div class="mcq-list">
+        <div class="mcq-item" data-mcq="q1" data-answer="رحيم">
+          <div class="mcq-q">1- معنى كلمة (عَطُوفٌ):</div>
+          <div class="mcq-options">
+            <button type="button" class="choice-btn" data-val="شديد">شديد</button>
+            <button type="button" class="choice-btn" data-val="رحيم">رحيم</button>
+            <button type="button" class="choice-btn" data-val="غاضب">غاضب</button>
+          </div>
+        </div>
+        <div class="mcq-item" data-mcq="q2" data-answer="سعيدًا">
+          <div class="mcq-q">2- ضد كلمة (حَزِينًا):</div>
+          <div class="mcq-options">
+            <button type="button" class="choice-btn" data-val="باكيًا">باكيًا</button>
+            <button type="button" class="choice-btn" data-val="سعيدًا">سعيدًا</button>
+            <button type="button" class="choice-btn" data-val="متعبًا">متعبًا</button>
+          </div>
+        </div>
+        <div class="mcq-item" data-mcq="q3" data-answer="مكتبة المدرسة">
+          <div class="mcq-q">3- اصطحب المعلم التلاميذ إلى:</div>
+          <div class="mcq-options">
+            <button type="button" class="choice-btn" data-val="مكتبة المدرسة">مكتبة المدرسة</button>
+            <button type="button" class="choice-btn" data-val="ملعب الحي">ملعب الحي</button>
+            <button type="button" class="choice-btn" data-val="السوق">السوق</button>
+          </div>
+        </div>
+        <div class="mcq-item" data-mcq="q4" data-answer="لم يخفض صوت التلفاز">
+          <div class="mcq-q">4- غضب الجد من فواز لأنه:</div>
+          <div class="mcq-options">
+            <button type="button" class="choice-btn" data-val="نسي واجبه">نسي واجبه</button>
+            <button type="button" class="choice-btn" data-val="لم يخفض صوت التلفاز">لم يخفض صوت التلفاز</button>
+            <button type="button" class="choice-btn" data-val="تأخر عن الحافلة">تأخر عن الحافلة</button>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="sub-title">ج- رتب الجمل الآتية بالسحب والإفلات لتكوين قصة مترابطة:</h4>
+      <div class="bank" id="sentence-bank">
+        <div class="chip" draggable="true" data-id="s1">وَرَاحَا يَلْعَبَانِ مَعًا بِسُرُورٍ.</div>
+        <div class="chip" draggable="true" data-id="s2">نَدِمَ عَمَّارٌ عَلَى تَسَرُّعِهِ.</div>
+        <div class="chip" draggable="true" data-id="s3">وَاعْتَذَرَ إِلَى خَالِدٍ وَطَلَبَ مِنْهُ السَّمَاحَ.</div>
+      </div>
+      <div class="order-row" id="sentence-slots">
+        <div class="order-slot" data-slot="0"><span class="slot-label">الجملة 1</span></div>
+        <div class="order-slot" data-slot="1"><span class="slot-label">الجملة 2</span></div>
+        <div class="order-slot" data-slot="2"><span class="slot-label">الجملة 3</span></div>
+      </div>
+    </section>
+
+    <!-- السؤال الثاني -->
+    <section class="question-block">
+      <h3 class="q-title">السؤال الثاني: التراكيب والأساليب اللغوية</h3>
+
+      <h4 class="sub-title">أ- صل كل جملة بالأسلوب المناسب لها:</h4>
+      <div class="match-grid">
+        <div class="match-row">
+          <span>«إِنَّ الْجَدَّ عَطُوفٌ»</span>
+          <select data-match="m1" data-answer="توكيد">
+            <option value="">اختر</option>
+            <option value="توكيد">أسلوب توكيد</option>
+            <option value="نهي">أسلوب نهي</option>
+            <option value="دعاء">أسلوب دعاء</option>
+            <option value="استفهام">أسلوب استفهام</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>«لَا تَقْطِفْ أَزْهَارَ الْحَدِيقَةِ»</span>
+          <select data-match="m2" data-answer="نهي">
+            <option value="">اختر</option>
+            <option value="توكيد">أسلوب توكيد</option>
+            <option value="نهي">أسلوب نهي</option>
+            <option value="دعاء">أسلوب دعاء</option>
+            <option value="استفهام">أسلوب استفهام</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>«اللَّهُمَّ احْفَظْ وَطَنِي»</span>
+          <select data-match="m3" data-answer="دعاء">
+            <option value="">اختر</option>
+            <option value="توكيد">أسلوب توكيد</option>
+            <option value="نهي">أسلوب نهي</option>
+            <option value="دعاء">أسلوب دعاء</option>
+            <option value="استفهام">أسلوب استفهام</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>«مَاذَا شَاهَدَ فَوَّازٌ؟»</span>
+          <select data-match="m4" data-answer="استفهام">
+            <option value="">اختر</option>
+            <option value="توكيد">أسلوب توكيد</option>
+            <option value="نهي">أسلوب نهي</option>
+            <option value="دعاء">أسلوب دعاء</option>
+            <option value="استفهام">أسلوب استفهام</option>
+          </select>
+        </div>
+      </div>
+
+      <h4 class="sub-title">ب- صنّف الكلمات الآتية بالسحب والإفلات:</h4>
+      <div class="bank" id="classify-bank">
+        <div class="chip" draggable="true" data-cat="مفرد">صَدِيقٌ</div>
+        <div class="chip" draggable="true" data-cat="مثنى">مَدِينَتَانِ</div>
+        <div class="chip" draggable="true" data-cat="جمع">أَشْجَارٌ</div>
+        <div class="chip" draggable="true" data-cat="مفرد">قَلَمٌ</div>
+        <div class="chip" draggable="true" data-cat="مثنى">طَالِبَانِ</div>
+        <div class="chip" draggable="true" data-cat="جمع">مَنَازِلُ</div>
+      </div>
+      <div class="classify-grid">
+        <div class="classify-box" data-cat-target="مفرد"><h4>مفرد</h4></div>
+        <div class="classify-box" data-cat-target="مثنى"><h4>مثنى</h4></div>
+        <div class="classify-box" data-cat-target="جمع"><h4>جمع</h4></div>
+      </div>
+
+      <h4 class="sub-title">ج- أكمل الفراغ باختيار الكلمة المناسبة من بين القوسين:</h4>
+      <div class="blank-sentence" data-blank="b1" data-answer="تقرأ">
+        <span>1-</span>
+        <span class="blank-target" data-value=""></span>
+        <span>نُورَةُ قِصَّةً مُفِيدَةً.</span>
+        <span class="mcq-options">
+          <button type="button" class="choice-btn" data-val="يقرأ">يقرأ</button>
+          <button type="button" class="choice-btn" data-val="تقرأ">تقرأ</button>
+        </span>
+      </div>
+      <div class="blank-sentence" data-blank="b2" data-answer="يطوفون">
+        <span>2- الْحُجَّاجُ</span>
+        <span class="blank-target" data-value=""></span>
+        <span>حَوْلَ الْكَعْبَةِ.</span>
+        <span class="mcq-options">
+          <button type="button" class="choice-btn" data-val="يطوف">يطوف</button>
+          <button type="button" class="choice-btn" data-val="يطوفون">يطوفون</button>
+        </span>
+      </div>
+      <div class="blank-sentence" data-blank="b3" data-answer="يسجدان">
+        <span>3- الْمُصَلِّيَانِ</span>
+        <span class="blank-target" data-value=""></span>
+        <span>خَشُوعًا.</span>
+        <span class="mcq-options">
+          <button type="button" class="choice-btn" data-val="يسجدان">يسجدان</button>
+          <button type="button" class="choice-btn" data-val="يسجدون">يسجدون</button>
+        </span>
+      </div>
+
+      <h4 class="sub-title">د- حلّل الكلمتين الآتيتين إلى مقاطع صوتية وحروف:</h4>
+      <div class="analysis-grid">
+        <div class="analysis-card">
+          <div class="analysis-word">الْمَدْرَسَةُ</div>
+          <div class="three-line-box">
+            <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
+              <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
+              <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
+            </svg>
+            <input type="text" class="three-line-input" aria-label="تحليل المدرسة" />
+          </div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-word">هَاتِفٌ</div>
+          <div class="three-line-box">
+            <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
+              <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
+              <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
+            </svg>
+            <input type="text" class="three-line-input" aria-label="تحليل هاتف" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- السؤال الثالث -->
+    <section class="question-block">
+      <h3 class="q-title">السؤال الثالث: المهارات الكتابية</h3>
+
+      <h4 class="sub-title">أ- رتب الكلمات الآتية بالسحب والإفلات لتكوين جملة مفيدة:</h4>
+      <div class="bank" id="word-bank">
+        <div class="chip" draggable="true" data-id="w1">عَلَى</div>
+        <div class="chip" draggable="true" data-id="w2">فَوَّازًا</div>
+        <div class="chip" draggable="true" data-id="w3">حُسْنِ</div>
+        <div class="chip" draggable="true" data-id="w4">شَكَرَ</div>
+        <div class="chip" draggable="true" data-id="w5">تَصَرُّفِهِ</div>
+        <div class="chip" draggable="true" data-id="w6">الْجَارُ</div>
+      </div>
+      <div class="drop-zone" id="word-zone"></div>
+
+      <h4 class="sub-title">ب- ارسم العبارة الآتية بخط النسخ الجميل:</h4>
+      <div class="passage">صِلَةُ الرَّحِمِ تَعْنِي زِيَارَةَ الْأَقَارِبِ وَالسُّؤَالَ عَنْهُمْ.</div>
+      <div class="three-line-box">
+        <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
+        </svg>
+        <input type="text" class="three-line-input" aria-label="نسخ العبارة" />
+      </div>
+
+      <h3 class="q-title" style="margin-top: 18px;">ج- إملاء اختباري:</h3>
+      <div class="imla-controls no-print">
+        <button type="button" id="listen-imla-btn" class="imla-btn">استمع للإملاء</button>
+        <button type="button" id="pick-imla-btn" class="imla-btn imla-btn-secondary hidden">اختيار ملف صوتي</button>
+        <span id="imla-status" class="imla-status"></span>
+        <input type="file" id="imla-file-input" accept="audio/*" class="hidden" />
+        <audio id="imla-audio" preload="none">
+          <source src="./imla.mp3.m4a" type="audio/mp4" />
+          <source src="./imla.m4a" type="audio/mp4" />
+          <source src="./imla.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <div class="three-line-box">
+        <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
+        </svg>
+        <input type="text" class="three-line-input" aria-label="السطر الأول للإملاء" />
+      </div>
+
+      <div class="three-line-box">
+        <svg class="three-lines-svg" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="14" x2="1000" y2="14" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="33" x2="1000" y2="33" stroke="#6c756c" stroke-width="1.3" />
+          <line x1="0" y1="52" x2="1000" y2="52" stroke="#6c756c" stroke-width="1.3" />
+        </svg>
+        <input type="text" class="three-line-input" aria-label="السطر الثاني للإملاء" />
+      </div>
+    </section>
+
+    <div class="footer-actions no-print">
+      <button type="button" id="check-btn" class="action-btn">التحقق من الإجابات</button>
+      <button type="button" id="reset-btn" class="action-btn">إعادة الضبط</button>
+      <button type="button" id="print-btn" class="action-btn">طباعة</button>
+      <div id="score-box" class="score-box"></div>
     </div>
-  </section>
+  </main>
 
   <script>
+    // اختيار متعدد وإكمال الفراغ بالنقر
+    document.querySelectorAll(".mcq-item").forEach((item) => {
+      item.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          item.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          item.dataset.selected = btn.dataset.val;
+        });
+      });
+    });
+
+    document.querySelectorAll(".blank-sentence").forEach((row) => {
+      const target = row.querySelector(".blank-target");
+      row.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          target.textContent = btn.dataset.val;
+          target.dataset.value = btn.dataset.val;
+        });
+      });
+      target.addEventListener("click", () => {
+        target.textContent = "";
+        target.dataset.value = "";
+        row.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+      });
+    });
+
+    // سحب وإفلات + دعم النقر كبديل
+    let draggedChip = null;
+    let pickedChip = null;
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("dragstart", () => {
+        draggedChip = chip;
+      });
+      chip.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pickedChip === chip) {
+          chip.classList.remove("picked");
+          pickedChip = null;
+          return;
+        }
+        document.querySelectorAll(".chip.picked").forEach((c) => c.classList.remove("picked"));
+        chip.classList.add("picked");
+        pickedChip = chip;
+      });
+    });
+
+    const dropTargets = document.querySelectorAll(".order-slot, .classify-box, .drop-zone, .bank");
+    dropTargets.forEach((zone) => {
+      zone.addEventListener("dragover", (e) => e.preventDefault());
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (draggedChip) {
+          zone.appendChild(draggedChip);
+          draggedChip = null;
+        }
+      });
+      zone.addEventListener("click", () => {
+        if (pickedChip) {
+          zone.appendChild(pickedChip);
+          pickedChip.classList.remove("picked");
+          pickedChip = null;
+        }
+      });
+    });
+
+    // تصحيح سريع
+    document.getElementById("check-btn").addEventListener("click", () => {
+      let score = 0;
+      let total = 0;
+
+      document.querySelectorAll(".mcq-item").forEach((item) => {
+        total += 1;
+        if (item.dataset.selected === item.dataset.answer) score += 1;
+      });
+
+      document.querySelectorAll(".match-row select").forEach((sel) => {
+        total += 1;
+        if (sel.value === sel.dataset.answer) score += 1;
+      });
+
+      document.querySelectorAll(".blank-sentence").forEach((row) => {
+        total += 1;
+        const val = row.querySelector(".blank-target").dataset.value;
+        if (val === row.dataset.answer) score += 1;
+      });
+
+      const sentenceSlots = [...document.querySelectorAll("#sentence-slots .order-slot")];
+      const expectedSentences = ["s2", "s3", "s1"];
+      sentenceSlots.forEach((slot, idx) => {
+        total += 1;
+        const chip = slot.querySelector(".chip");
+        if (chip && chip.dataset.id === expectedSentences[idx]) score += 1;
+      });
+
+      const wordChips = [...document.querySelectorAll("#word-zone .chip")].map((c) => c.dataset.id);
+      const expectedWords = ["w4", "w6", "w2", "w1", "w3", "w5"];
+      total += 1;
+      if (JSON.stringify(wordChips) === JSON.stringify(expectedWords)) score += 1;
+
+      document.querySelectorAll(".classify-box").forEach((box) => {
+        const expectedCat = box.dataset.catTarget;
+        box.querySelectorAll(".chip").forEach((chip) => {
+          total += 1;
+          if (chip.dataset.cat === expectedCat) score += 1;
+        });
+      });
+
+      document.getElementById("score-box").textContent = `النتيجة التلقائية: ${score} / ${total}`;
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => location.reload());
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+    // صوت الإملاء (ملف التسجيل فقط بدون قراءة آلية)
     const listenBtn = document.getElementById("listen-imla-btn");
     const pickBtn = document.getElementById("pick-imla-btn");
     const fileInput = document.getElementById("imla-file-input");
     const statusEl = document.getElementById("imla-status");
     const audio = document.getElementById("imla-audio");
-
     const sources = ["./imla.mp3.m4a", "./imla.m4a", "./imla.mp3"];
 
     async function resolveSource() {

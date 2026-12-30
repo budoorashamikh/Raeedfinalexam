@@ -143,43 +143,44 @@
             width: 100%;
             border-collapse: collapse;
         }
-        .print-match-table{
-            display: none;
-        }
-        @media print {
-            .screen-match-table {
-                display: none !important;
-            }
-            .print-match-table {
-                display: table !important;
-                width: 100%;
-                border-collapse: collapse;
-            }
-    .qr-footer {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin-top: 12px;
-}
-.qr-footer img {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
-    border: 1px solid #000000;
-    padding: 4px;
-    background: #FFFFFF;
-}
-            
         table.exam-table th,
         table.exam-table td {
             border: 1px solid #000000;
             padding: 6px 10px;
             text-align: center;
             color: #000000;
-            vertical-align: top;
+            vertical-align: middle;
         }
         table.exam-table th {
             font-weight: 700;
+        }
+        .match-select {
+            border: 1px solid #000000;
+            border-radius: 4px;
+            padding: 4px 10px;
+            background: #FFFFFF;
+            color: #000000;
+            font-family: 'Noto Naskh Arabic', serif;
+            min-width: 170px;
+        }
+        .print-match-table {
+            display: none;
+        }
+        .qr-footer {
+            max-width: 840px;
+            margin: 12px auto 24px auto;
+            padding: 0 36px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .qr-footer img {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            border: 1px solid #000000;
+            padding: 4px;
+            background: #FFFFFF;
         }
         .check-correct {
             border-color: #166534 !important;
@@ -189,81 +190,82 @@
             border-color: #991b1b !important;
             background-color: #fef2f2 !important;
         }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 8mm 10mm;
             }
-@media print {
-  @page {
-    size: A4;
-    margin: 8mm 10mm;
-  }
-  body {
-    background: #FFFFFF !important;
-  }
-  .exam-paper {
-    max-width: 100%;
-    padding: 0;
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .no-print {
-    display: none !important;
-  }
-  header {
-    padding-bottom: 6px !important;
-    margin-bottom: 8px !important;
-  }
-  section {
-    margin-bottom: 10px !important;
-    page-break-inside: auto;
-    break-inside: auto;
-  }
-  hr {
-    margin: 8px 0 !important;
-  }
-  .three-line-box {
-    height: 44px;
-    margin: 4px 0 6px 0;
-  }
-  .three-line-input {
-    font-size: 1rem;
-    line-height: 38px;
-  }
-  .drop-zone {
-    border: 1px solid #000000;
-  }
-  select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    border: none;
-    border-bottom: 1px solid #000000;
-    background: transparent;
-  }
-  .check-correct,
-  .check-wrong {
-    background-color: #FFFFFF !important;
-    border-color: #000000 !important;
-  }
-  .screen-match-table {
-    display: none !important;
-  }
-  .print-match-table {
-    display: table !important;
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .qr-footer {
-    display: flex !important;
-    justify-content: flex-end;
-    margin-top: 8px;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  .qr-footer img {
-    width: 85px;
-    height: 85px;
-  }
-}
+            body {
+                background: #FFFFFF !important;
+            }
+            .exam-paper {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+                font-size: 13px;
+                line-height: 1.45;
+            }
+            .no-print {
+                display: none !important;
+            }
+            header {
+                padding-bottom: 6px !important;
+                margin-bottom: 8px !important;
+            }
+            section {
+                margin-bottom: 10px !important;
+                page-break-inside: auto;
+                break-inside: auto;
+            }
+            hr {
+                margin: 8px 0 !important;
+            }
+            .three-line-box {
+                height: 44px;
+                margin: 4px 0 6px 0;
+            }
+            .three-line-input {
+                font-size: 1rem;
+                line-height: 38px;
+            }
+            .drop-zone {
+                border: 1px solid #000000;
+            }
+            select {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                border: none;
+                border-bottom: 1px solid #000000;
+                background: transparent;
+            }
+            .check-correct,
+            .check-wrong {
+                background-color: #FFFFFF !important;
+                border-color: #000000 !important;
+            }
+            .screen-match-table {
+                display: none !important;
+            }
+            .print-match-table {
+                display: table !important;
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .qr-footer {
+                max-width: 100%;
+                padding: 0;
+                margin: 8px 0 0 0;
+                justify-content: flex-end;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .qr-footer img {
+                width: 85px;
+                height: 85px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -408,7 +410,67 @@
             <h2 class="q-title text-lg sm:text-xl mb-3">السؤال الثاني: التراكيب والأساليب اللغوية</h2>
             <div class="mb-5">
                 <h3 class="q-title text-base sm:text-lg mb-2">أ- صل كل جملة بالأسلوب المناسب لها:</h3>
-<table class="exam-table q-text text-base print-match-table" aria-hidden="true">
+
+                <table class="exam-table q-text text-base screen-match-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/2">الجملة</th>
+                            <th class="w-1/2">الأسلوب المناسب</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-right pr-3">«إِنَّ الْجَدَّ عَطُوفٌ»</td>
+                            <td>
+                                <select class="match-select" data-answer="أسلوب توكيد">
+                                    <option value="">اختر</option>
+                                    <option value="أسلوب استفهام">أسلوب استفهام</option>
+                                    <option value="أسلوب توكيد">أسلوب توكيد</option>
+                                    <option value="أسلوب نهي">أسلوب نهي</option>
+                                    <option value="أسلوب دعاء">أسلوب دعاء</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-right pr-3">«لَا تَقْطِفْ أَزْهَارَ الْحَدِيقَةِ»</td>
+                            <td>
+                                <select class="match-select" data-answer="أسلوب نهي">
+                                    <option value="">اختر</option>
+                                    <option value="أسلوب استفهام">أسلوب استفهام</option>
+                                    <option value="أسلوب توكيد">أسلوب توكيد</option>
+                                    <option value="أسلوب نهي">أسلوب نهي</option>
+                                    <option value="أسلوب دعاء">أسلوب دعاء</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-right pr-3">«اللَّهُمَّ احْفَظْ وَطَنِي»</td>
+                            <td>
+                                <select class="match-select" data-answer="أسلوب دعاء">
+                                    <option value="">اختر</option>
+                                    <option value="أسلوب استفهام">أسلوب استفهام</option>
+                                    <option value="أسلوب توكيد">أسلوب توكيد</option>
+                                    <option value="أسلوب نهي">أسلوب نهي</option>
+                                    <option value="أسلوب دعاء">أسلوب دعاء</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-right pr-3">«مَاذَا شَاهَدَ فَوَّازٌ؟»</td>
+                            <td>
+                                <select class="match-select" data-answer="أسلوب استفهام">
+                                    <option value="">اختر</option>
+                                    <option value="أسلوب استفهام">أسلوب استفهام</option>
+                                    <option value="أسلوب توكيد">أسلوب توكيد</option>
+                                    <option value="أسلوب نهي">أسلوب نهي</option>
+                                    <option value="أسلوب دعاء">أسلوب دعاء</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="exam-table q-text text-base print-match-table" aria-hidden="true">
                     <thead>
                         <tr>
                             <th class="w-1/2">الجملة</th>
@@ -615,9 +677,11 @@
         </div>
         <div id="result-box" class="no-print hidden text-center mt-3 text-base font-bold text-black"></div>
     </div>
-<footer class="qr-footer">
-            <img src="./preply-qr.png.png" alt="QR Code">
-        </footer>
+
+    <footer class="qr-footer">
+        <img src="./preply-qr.png.png" alt="QR Code">
+    </footer>
+
     <script>
         (function () {
             let draggedChip = null;
@@ -711,6 +775,16 @@
                 let correctCount = 0;
                 let totalCount = 0;
 
+                document.querySelectorAll('.screen-match-table select[data-answer]').forEach(sel => {
+                    totalCount++;
+                    if (sel.value === sel.dataset.answer) {
+                        sel.classList.add('check-correct');
+                        correctCount++;
+                    } else {
+                        sel.classList.add('check-wrong');
+                    }
+                });
+
                 document.querySelectorAll('[data-group="sentences"][data-slot]').forEach(zone => {
                     totalCount++;
                     const chip = zone.querySelector('.draggable-chip');
@@ -793,101 +867,102 @@
                 clearFeedback();
             });
 
-            // تشغيل تسجيل الإملاء من المستودع مباشرة (بدون قراءة آلية)
             const listenBtn = document.getElementById('listen-imla-btn');
             const pickBtn = document.getElementById('pick-imla-btn');
             const fileInput = document.getElementById('imla-file-input');
             const imlaAudio = document.getElementById('imla-audio');
             const imlaStatus = document.getElementById('imla-status');
             const audioCandidates = [
-    'imla.m4a',
-    'imla.m4a',
-    'imla.ogg',
-    'imla.wav'
-].map(name => new URL(name, window.location.href).href);
+                'imla.mp3',
+                'imla.m4a',
+                'imla.mp3.m4a',
+                'imla.ogg',
+                'imla.wav'
+            ].map(name => new URL(name, window.location.href).href);
 
-let customAudioUrl = null;
-let candidateIndex = 0;
+            let customAudioUrl = null;
+            let candidateIndex = 0;
 
-async function playCandidateAt(index) {
-    if (index >= audioCandidates.length) {
-        listenBtn.textContent = 'استمع للإملاء';
-        imlaStatus.innerHTML = 'لم يُعثر على ملف صوتي (<bdi dir="ltr">imla.m4a</bdi>).';
-        pickBtn.classList.remove('hidden');
-        return false;
-    }
+            async function playCandidateAt(index) {
+                if (index >= audioCandidates.length) {
+                    listenBtn.textContent = 'استمع للإملاء';
+                    imlaStatus.innerHTML = 'لم يُعثر على ملف صوتي (<bdi dir="ltr">imla.m4a</bdi>).';
+                    pickBtn.classList.remove('hidden');
+                    return false;
+                }
 
-    candidateIndex = index;
-    const url = audioCandidates[index];
-    imlaAudio.src = url;
-    imlaAudio.load();
+                candidateIndex = index;
+                const url = audioCandidates[index];
+                imlaAudio.src = url;
+                imlaAudio.load();
 
-    try {
-        imlaStatus.textContent = 'جارٍ التشغيل...';
-        await imlaAudio.play();
-        listenBtn.textContent = 'إيقاف مؤقت';
-        pickBtn.classList.add('hidden');
-        return true;
-    } catch (_) {
-        return playCandidateAt(index + 1);
-    }
-}
+                try {
+                    imlaStatus.textContent = 'جارٍ التشغيل...';
+                    await imlaAudio.play();
+                    listenBtn.textContent = 'إيقاف مؤقت';
+                    pickBtn.classList.add('hidden');
+                    return true;
+                } catch (_) {
+                    return playCandidateAt(index + 1);
+                }
+            }
 
-listenBtn.addEventListener('click', async () => {
-    if (!imlaAudio.paused) {
-        imlaAudio.pause();
-        listenBtn.textContent = 'استمع للإملاء';
-        imlaStatus.textContent = 'متوقف مؤقتًا';
-        return;
-    }
+            listenBtn.addEventListener('click', async () => {
+                if (!imlaAudio.paused) {
+                    imlaAudio.pause();
+                    listenBtn.textContent = 'استمع للإملاء';
+                    imlaStatus.textContent = 'متوقف مؤقتًا';
+                    return;
+                }
 
-    if (customAudioUrl) {
-        try {
-            imlaStatus.textContent = 'جارٍ التشغيل...';
-            await imlaAudio.play();
-            listenBtn.textContent = 'إيقاف مؤقت';
-            pickBtn.classList.add('hidden');
-        } catch (_) {
-            imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
-        }
-        return;
-    }
+                if (customAudioUrl) {
+                    try {
+                        imlaStatus.textContent = 'جارٍ التشغيل...';
+                        await imlaAudio.play();
+                        listenBtn.textContent = 'إيقاف مؤقت';
+                        pickBtn.classList.add('hidden');
+                    } catch (_) {
+                        imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
+                    }
+                    return;
+                }
 
-    await playCandidateAt(0);
-});
+                await playCandidateAt(0);
+            });
 
-imlaAudio.addEventListener('error', () => {
-    if (customAudioUrl) {
-        imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
-        return;
-    }
-    if (candidateIndex + 1 < audioCandidates.length) {
-        playCandidateAt(candidateIndex + 1);
-    }
-});
+            imlaAudio.addEventListener('error', () => {
+                if (customAudioUrl) {
+                    imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
+                    return;
+                }
+                if (candidateIndex + 1 < audioCandidates.length) {
+                    playCandidateAt(candidateIndex + 1);
+                }
+            });
 
-pickBtn.addEventListener('click', () => fileInput.click());
+            pickBtn.addEventListener('click', () => fileInput.click());
 
-fileInput.addEventListener('change', async () => {
-    const file = fileInput.files && fileInput.files[0];
-    if (!file) return;
-    if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
-    customAudioUrl = URL.createObjectURL(file);
-    imlaAudio.src = customAudioUrl;
-    try {
-        await imlaAudio.play();
-        listenBtn.textContent = 'إيقاف مؤقت';
-        imlaStatus.textContent = `تم اختيار: ${file.name}`;
-        pickBtn.classList.add('hidden');
-    } catch (_) {
-        imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
-    }
-});
+            fileInput.addEventListener('change', async () => {
+                const file = fileInput.files && fileInput.files[0];
+                if (!file) return;
+                if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+                customAudioUrl = URL.createObjectURL(file);
+                imlaAudio.src = customAudioUrl;
+                try {
+                    await imlaAudio.play();
+                    listenBtn.textContent = 'إيقاف مؤقت';
+                    imlaStatus.textContent = `تم اختيار: ${file.name}`;
+                    pickBtn.classList.add('hidden');
+                } catch (_) {
+                    imlaStatus.textContent = 'تعذر تشغيل الملف المختار';
+                }
+            });
 
-imlaAudio.addEventListener('ended', () => {
-    listenBtn.textContent = 'استمع للإملاء';
-    imlaStatus.textContent = 'انتهى التسجيل';
-});
+            imlaAudio.addEventListener('ended', () => {
+                listenBtn.textContent = 'استمع للإملاء';
+                imlaStatus.textContent = 'انتهى التسجيل';
+            });
+
             initDraggables();
         })();
     </script>

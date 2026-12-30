@@ -143,6 +143,36 @@
             width: 100%;
             border-collapse: collapse;
         }
+        .print-match-table,
+        .qr-footer {
+            display: none;
+        }
+        @media print {
+            .screen-match-table {
+                display: none !important;
+            }
+            .print-match-table {
+                display: table !important;
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .qr-footer {
+                display: flex !important;
+                justify-content: flex-end;
+                align-items: center;
+                margin-top: 16px;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .qr-footer img {
+                width: 110px;
+                height: 110px;
+                object-fit: contain;
+                border: 1px solid #000000;
+                padding: 4px;
+                background: #FFFFFF;
+            }
+            
         table.exam-table th,
         table.exam-table td {
             border: 1px solid #000000;
@@ -342,7 +372,7 @@
             <h2 class="q-title text-lg sm:text-xl mb-3">السؤال الثاني: التراكيب والأساليب اللغوية</h2>
             <div class="mb-5">
                 <h3 class="q-title text-base sm:text-lg mb-2">أ- صل كل جملة بالأسلوب المناسب لها:</h3>
-                <table class="exam-table q-text text-base">
+<table class="exam-table q-text text-base print-match-table" aria-hidden="true">
                     <thead>
                         <tr>
                             <th class="w-1/2">الجملة</th>
@@ -352,51 +382,19 @@
                     <tbody>
                         <tr>
                             <td class="text-right pr-3">«إِنَّ الْجَدَّ عَطُوفٌ»</td>
-                            <td>
-                                <select class="w-full text-center bg-transparent outline-none py-1 cursor-pointer" data-answer="توكيد">
-                                    <option value="">اختر...</option>
-                                    <option value="نهي">أسلوب نهي</option>
-                                    <option value="استفهام">أسلوب استفهام</option>
-                                    <option value="توكيد">أسلوب توكيد</option>
-                                    <option value="دعاء">أسلوب دعاء</option>
-                                </select>
-                            </td>
+                            <td>أسلوب استفهام</td>
                         </tr>
                         <tr>
                             <td class="text-right pr-3">«لَا تَقْطِفْ أَزْهَارَ الْحَدِيقَةِ»</td>
-                            <td>
-                                <select class="w-full text-center bg-transparent outline-none py-1 cursor-pointer" data-answer="نهي">
-                                    <option value="">اختر...</option>
-                                    <option value="نهي">أسلوب نهي</option>
-                                    <option value="استفهام">أسلوب استفهام</option>
-                                    <option value="توكيد">أسلوب توكيد</option>
-                                    <option value="دعاء">أسلوب دعاء</option>
-                                </select>
-                            </td>
+                            <td>أسلوب توكيد</td>
                         </tr>
                         <tr>
                             <td class="text-right pr-3">«اللَّهُمَّ احْفَظْ وَطَنِي»</td>
-                            <td>
-                                <select class="w-full text-center bg-transparent outline-none py-1 cursor-pointer" data-answer="دعاء">
-                                    <option value="">اختر...</option>
-                                    <option value="نهي">أسلوب نهي</option>
-                                    <option value="استفهام">أسلوب استفهام</option>
-                                    <option value="توكيد">أسلوب توكيد</option>
-                                    <option value="دعاء">أسلوب دعاء</option>
-                                </select>
-                            </td>
+                            <td>أسلوب نهي</td>
                         </tr>
                         <tr>
                             <td class="text-right pr-3">«مَاذَا شَاهَدَ فَوَّازٌ؟»</td>
-                            <td>
-                                <select class="w-full text-center bg-transparent outline-none py-1 cursor-pointer" data-answer="استفهام">
-                                    <option value="">اختر...</option>
-                                    <option value="نهي">أسلوب نهي</option>
-                                    <option value="استفهام">أسلوب استفهام</option>
-                                    <option value="توكيد">أسلوب توكيد</option>
-                                    <option value="دعاء">أسلوب دعاء</option>
-                                </select>
-                            </td>
+                            <td>أسلوب دعاء</td>
                         </tr>
                     </tbody>
                 </table>
@@ -581,7 +579,9 @@
         </div>
         <div id="result-box" class="no-print hidden text-center mt-3 text-base font-bold text-black"></div>
     </div>
-
+<footer class="qr-footer">
+            <img src="./preply-qr.png.png" alt="QR Code">
+        </footer>
     <script>
         (function () {
             let draggedChip = null;
